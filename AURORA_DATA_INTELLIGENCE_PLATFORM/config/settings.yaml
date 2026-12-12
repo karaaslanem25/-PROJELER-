@@ -1,0 +1,26 @@
+project:
+  name: AURORA DATA INTELLIGENCE PLATFORM
+  version: 1.0.0
+data:
+  date_column: order_date
+  id_column: order_id
+  required_columns:
+    - order_id
+    - order_date
+    - region
+    - category
+    - quantity
+    - unit_price
+    - status
+quality:
+  duplicate_policy: keep_first
+  missing_threshold: 0.40
+  min_quantity: 0
+  min_unit_price: 0
+analytics:
+  currency: TRY
+  top_n: 10
+anomaly:
+  iqr_multiplier: 1.5
+storage:
+  database_path: database/aurora.db

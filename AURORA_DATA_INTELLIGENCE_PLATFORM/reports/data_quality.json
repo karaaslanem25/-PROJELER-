@@ -1,0 +1,32 @@
+{
+  "row_count": 50000,
+  "column_count": 7,
+  "duplicate_rows": 0,
+  "missing_by_column": {
+    "order_id": 0,
+    "order_date": 0,
+    "region": 250,
+    "category": 0,
+    "quantity": 0,
+    "unit_price": 0,
+    "status": 0
+  },
+  "missing_pct_by_column": {
+    "order_id": 0.0,
+    "order_date": 0.0,
+    "region": 0.5,
+    "category": 0.0,
+    "quantity": 0.0,
+    "unit_price": 0.0,
+    "status": 0.0
+  },
+  "dtypes": {
+    "order_id": "str",
+    "order_date": "str",
+    "region": "str",
+    "category": "str",
+    "quantity": "int64",
+    "unit_price": "float64",
+    "status": "str"
+  }
+}
