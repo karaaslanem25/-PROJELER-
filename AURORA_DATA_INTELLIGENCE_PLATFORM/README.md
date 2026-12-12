@@ -5,7 +5,7 @@
 
 A reusable Python analytics platform designed to take tabular data from raw files to trustworthy, explainable business insights. It includes an ETL pipeline, data-quality profiling, KPI generation, anomaly detection, SQLite persistence, interactive Streamlit dashboard, exports, synthetic-data generation, and automated tests.
 
-> Demo data is synthetic. Do not use real personal, medical, financial-account, or confidential data without appropriate authorization and safeguards.
+
 
 ## Capabilities
 - CSV / Excel ingestion
