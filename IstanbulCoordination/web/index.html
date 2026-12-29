@@ -1,0 +1,24 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İstanbul Koordinasyon | Sivil İzleme</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="logo">İK</div><div><small>İSTANBUL / SİVİL KOORDİNASYON</small><h1>Şehir izleme merkezi</h1></div>
+<div class="clock"><i></i><span id="clock">—</span><small>UTC · 5 sn yenileme</small></div></header>
+<main><section class="metrics"><article><small>METEOROLOJİ</small><strong id="temp">—</strong><span>İstanbul · model</span></article>
+<article><small>HAVA KALİTESİ</small><strong id="pm">—</strong><span>PM2.5 · µg/m³</span></article>
+<article><small>AFAD KAYDI</small><strong id="quakeCount">—</strong><span>Son 24 saat · bölgesel</span></article>
+<article><small>AÇIK BİLDİRİM</small><strong id="openCount">0</strong><span>Yerel operatör kayıtları</span></article></section>
+<section class="layout"><article class="panel map"><small>01 / COĞRAFİ GÖRÜNÜM</small><h2>39 ilçe</h2>
+<p>Yaklaşık ilçe merkezleri. Nokta seçerek ilçe kayıtlarını filtreleyin.</p>
+<canvas id="map" width="1000" height="430" aria-label="Yaklaşık ilçe merkezleri haritası"></canvas>
+<div class="controls"><label>İlçe <select id="district"></select></label><button id="all">Tüm ilçeler</button></div>
+<p id="selected">Tüm ilçeler</p></article>
+<article class="panel"><small>02 / OPERATÖR</small><h2>Olay bildirimi</h2>
+<form id="form"><label>İlçe<select id="reportDistrict" required></select></label>
+<label>Bildirim türü<select id="category"><option>Yangın bildirimi</option><option>Su baskını</option><option>Ulaşım kesintisi</option><option>Altyapı</option><option>Diğer</option></select></label>
+<label>Açıklama<textarea id="note" maxlength="500" required placeholder="Kişisel bilgi eklemeden olayı açıklayın"></textarea></label>
+<button type="submit">Bildirimi kaydet</button><p id="message" role="status"></p></form>
+<button id="sound" class="secondary">Sesli bildirimi aç</button><p>Yeni yerel bildirimlerde ses çalar. Tarayıcı etkileşimi gerekir.</p></article></section>
+<section class="layout lower"><article class="panel"><small>03 / KAYIT DEFTERİ</small><h2>Olay bildirimleri</h2><div id="reports"></div></article>
+<article class="panel"><small>04 / RESMÎ KAYNAK</small><h2>AFAD deprem kayıtları</h2><p>39,5–42° K ve 26,5–31,5° D bölgesi · UTC</p><div id="quakes"></div></article></section>
+<article class="panel"><small>05 / VERİ İZLENEBİLİRLİĞİ</small><h2>Kaynak durumu</h2><div id="sources"></div>
+<p>Deprem kaynağı AFAD Deprem Dairesi, meteoroloji ve hava kalitesi kaynağı Open-Meteo. Bu panel resmî acil durum uyarısı üretmez.</p></article>
+<footer>Hazırlayan Data ANALYTCS Emirhan KARAASLAN</footer></main><script src="/app.js"></script></body></html>
