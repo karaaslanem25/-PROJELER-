@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anadolu Pulse | Türkiye Çevresel Veri Analitiği</title>
+<meta name="description" content="Anadolu Pulse, Türkiye için güncel meteoroloji ve deprem verilerini kaynaklarıyla birlikte analiz eden kamusal veri panelidir.">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body><header><a class="brand" href="/"><span class="mark">A</span> ANADOLU <b>PULSE</b></a><nav><a href="/meteoroloji">Meteoroloji</a><a href="/deprem">Deprem</a><a href="/hakkinda">Proje hakkında</a></nav></header>
+<main><section class="hero"><div class="eyebrow">KAMUSAL VERİ ANALİTİĞİ · TÜRKİYE</div>
+<h1>Türkiye’nin çevresel<br><em>veri görünümü</em></h1>
+<p>Meteorolojik koşullar ve sismik hareketlilik, açık kaynaklardan düzenli olarak güncellenir.</p>
+<div class="pill"><i></i> <span id="status">Kaynaklara bağlanılıyor</span></div></section>
+<section class="metrics"><article><small>SON 24 SAAT · DEPREM</small><strong id="quakeCount">—</strong><span>Coğrafi pencere içindeki kayıtlar</span></article>
+<article><small>ANKARA · SICAKLIK</small><strong id="temp">—</strong><span>Open-Meteo güncel model değeri</span></article>
+<article><small>ANLIK AÇIK OTURUM</small><strong id="active">—</strong><span>Son 90 saniyede sinyal veren sekmeler</span></article>
+<article><small>TOPLAM SAYFA AÇILIŞI</small><strong id="views">—</strong><span>Bu sunucunun kaydettiği açılışlar</span></article></section>
+<section class="grid"><article class="panel"><div class="eyebrow">01 / METEOROLOJİ</div><h2>Şehir sıcaklıkları</h2><p id="weatherTime">Kaynak bekleniyor</p><div id="weather"></div><a href="https://open-meteo.com/en/docs" target="_blank" rel="noreferrer">Kaynak: Open-Meteo ↗</a></article>
+<article class="panel"><div class="eyebrow">02 / SİSMİK VERİ</div><h2>Son deprem kayıtları</h2><p id="quakeTime">Kaynak bekleniyor</p><div class="tablewrap"><table><thead><tr><th>Konum</th><th>Büyüklük</th><th>UTC</th></tr></thead><tbody id="quakes"></tbody></table></div><a href="https://earthquake.usgs.gov/" target="_blank" rel="noreferrer">Kaynak: USGS ↗</a></article></section>
+<section class="panel chartpanel"><div class="eyebrow">03 / TAHMİN ANALİZİ</div><h2>24 saatlik sıcaklık eğrisi</h2><p>Model tahmini · Saatler UTC olarak gösterilir.</p><select id="citySelect" aria-label="Şehir seç"></select><div id="chart"></div></section>
+<section class="note"><b>Analiz kapsamı</b><p>Veriler bilgilendirme içindir. Deprem alanı 35–43° K ve 25–46° D dikdörtgenidir, sınır dışı kayıtlar içerebilir. Sorgu en fazla 2.000 kayıt getirir. Sağlık ve afet planlamasında resmi kurum duyuruları esas alınmalıdır.</p><button id="refresh">Şimdi yenile</button></section></main>
+<footer>ANADOLU PULSE <span>Hazırlayan Data ANALYTCS Emirhan KARAASLAN</span></footer>
+<script src="/static/app.js"></script></body></html>

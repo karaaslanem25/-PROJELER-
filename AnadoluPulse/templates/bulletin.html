@@ -1,0 +1,11 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ title }} | Anadolu Pulse</title><meta name="description" content="{{ title }} için kaynak ve zaman bilgileriyle güncellenen Anadolu Pulse veri bülteni."><link rel="stylesheet" href="/static/style.css"></head>
+<body><header><a class="brand" href="/"><span class="mark">A</span> ANADOLU <b>PULSE</b></a><nav><a href="/">Kontrol paneli</a><a href="/hakkinda">Proje hakkında</a></nav></header>
+<main><section class="hero"><div class="eyebrow">AÇIK VERİ BÜLTENİ</div><h1>{{ title }}</h1>
+<p>{% if kind == 'weather' %}Altı şehir için Open-Meteo model tabanlı güncel hava göstergeleri.{% else %}USGS kataloğunda 35–43° K ve 25–46° D aralığındaki son 24 saat kayıtları. Alan Türkiye sınırlarıyla birebir örtüşmez.{% endif %}</p></section>
+<section class="panel"><p>Son başarılı sorgu UTC {{ result.updated or 'yok' }} {% if result.error %} · Kaynağa erişilemedi, varsa önceki sonuç gösteriliyor.{% endif %}</p>
+<div class="tablewrap"><table>{% if kind == 'weather' %}<thead><tr><th>Şehir</th><th>Sıcaklık °C</th><th>Nem %</th><th>Yağış mm</th><th>Rüzgâr km/sa</th></tr></thead>
+<tbody>{% for x in result.data %}<tr><td>{{ x.city }}</td><td>{{ x.temperature_2m }}</td><td>{{ x.relative_humidity_2m }}</td><td>{{ x.precipitation }}</td><td>{{ x.wind_speed_10m }}</td></tr>{% endfor %}</tbody>
+{% else %}<thead><tr><th>Konum</th><th>Büyüklük</th><th>Derinlik km</th><th>UTC</th></tr></thead>
+<tbody>{% for x in result.data[:100] %}<tr><td>{{ x.place }}</td><td>{{ x.magnitude }}</td><td>{{ x.depth_km }}</td><td>{{ x.time|utcstamp }}</td></tr>{% endfor %}</tbody>{% endif %}</table></div>
+{% if not result.data %}<p>Gösterilecek kayıt bulunmuyor.</p>{% endif %}
+<p>Bu bülten bilgilendirme amaçlıdır. Resmi duyuruları takip edin.</p></section></main></body></html>
